@@ -1,0 +1,568 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap');
+
+:root {
+    --bg: #080a0f;
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.35);
+    --danger: #f43f5e;
+    --danger-glow: rgba(244, 63, 94, 0.4);
+    --info: #3b82f6;
+    --info-glow: rgba(59, 130, 246, 0.4);
+    --warning: #fbbf24;
+    --text: #f1f5f9;
+    --text-dim: #64748b;
+    --card-bg: rgba(15, 20, 35, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ================================================
+   TELA NORMAL DO ZÉ - Ultra Clean
+   ================================================ */
+.ze-home {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    gap: 2rem;
+}
+
+.ze-clock {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+.ze-date {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-top: -0.5rem;
+}
+
+.ze-message {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+}
+
+.ze-message .emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.ze-next-hint {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    line-height: 1.4;
+    max-width: 320px;
+}
+
+.ze-next-hint strong {
+    color: var(--info);
+}
+
+/* ================================================
+   TELA DE ALARME - Full Screen, Um Remédio
+   ================================================ */
+.alarm-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.alarm-screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Banner vermelho pulsante no topo */
+.alarm-top-banner {
+    background: var(--danger);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: pulseBanner 1s infinite alternate;
+    flex-shrink: 0;
+}
+
+@keyframes pulseBanner {
+    0% { background: var(--danger); }
+    100% { background: #9f1239; }
+}
+
+/* Corpo do alarme: foto + info */
+.alarm-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    gap: 1.2rem;
+}
+
+.alarm-photo {
+    width: 85vw;
+    max-width: 300px;
+    aspect-ratio: 1/1;
+    border-radius: 28px;
+    border: 5px solid var(--danger);
+    object-fit: cover;
+    box-shadow: 0 0 40px var(--danger-glow);
+    animation: pulseImg 1.5s infinite alternate;
+}
+
+@keyframes pulseImg {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.03); }
+}
+
+.alarm-med-name {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.alarm-dosage {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--warning);
+    background: rgba(251, 191, 36, 0.12);
+    padding: 0.5rem 1.5rem;
+    border-radius: 14px;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.alarm-phrase {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    font-style: italic;
+    text-align: center;
+    max-width: 90%;
+    line-height: 1.4;
+}
+
+/* Botões de ação em tela cheia */
+.alarm-actions {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.btn-mega {
+    width: 100%;
+    padding: 1.8rem;
+    font-size: 2rem;
+    font-weight: 900;
+    font-family: 'Outfit', sans-serif;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.1s;
+}
+
+.btn-mega:active {
+    transform: scale(0.96);
+}
+
+.btn-tomei {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    box-shadow: 0 8px 25px var(--success-glow);
+}
+
+.btn-pressao {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    box-shadow: 0 8px 25px var(--info-glow);
+}
+
+.btn-mega:disabled {
+    background: #1e293b !important;
+    color: #475569 !important;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.pressure-warning {
+    text-align: center;
+    color: var(--warning);
+    font-weight: 700;
+    font-size: 1rem;
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ================================================
+   FOOTER (BOTÃO DISCRETO PRA FILHA)
+   ================================================ */
+footer {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-config {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-dim);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+}
+
+/* ================================================
+   PAINEL DA FILHA (BOTTOM SHEET)
+   ================================================ */
+.daughter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.daughter-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.daughter-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 85vh;
+    max-height: 85dvh;
+    background: #0c1020;
+    border-top: 2px solid var(--info);
+    border-radius: 28px 28px 0 0;
+    z-index: 950;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.daughter-overlay.active .daughter-sheet {
+    transform: translateY(0);
+}
+
+.sheet-head {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sheet-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.btn-close {
+    background: rgba(255,255,255,0.05);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-body {
+    padding: 1.2rem 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Seção no painel */
+.admin-section h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.admin-section p.hint {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+}
+
+/* Botão de teste */
+.test-row {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+    padding: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.test-row-info {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.test-row-time {
+    font-size: 0.8rem;
+    color: var(--info);
+    font-weight: 700;
+}
+
+.btn-test {
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #a5b4fc;
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Slider do simulador */
+.sim-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sim-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--warning);
+}
+
+.sim-badge {
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1rem;
+    background: rgba(251,191,36,0.1);
+    border: 1px solid rgba(251,191,36,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    color: var(--warning);
+    min-width: 50px;
+    text-align: center;
+}
+
+.btn-reset {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    font-family: 'Outfit', sans-serif;
+    margin-top: 0.4rem;
+}
+
+/* Logs */
+.log-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+}
+
+.log-box .alert-line {
+    color: var(--danger);
+}
+
+/* Semana */
+.week-row {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+}
+
+.week-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-dim);
+}
+
+.week-dot.ok {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--success);
+    color: #a7f3d0;
+}
+
+.week-dot.fail {
+    background: rgba(244, 63, 94, 0.2);
+    border-color: var(--danger);
+    color: #fca5a5;
+}
+
+.week-dot.today {
+    border-color: var(--info);
+    color: #fff;
+    box-shadow: 0 0 8px var(--info-glow);
+}
+
+.btn-whatsapp {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 10px;
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid #25d366;
+    color: #25d366;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    margin-top: 0.4rem;
+}
+
+/* ================================================
+   TELA DE PARABÉNS (SEMANA PERFEITA)
+   ================================================ */
+.congrats-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    gap: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.congrats-screen.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.congrats-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--success);
+    text-shadow: 0 0 20px var(--success-glow);
+}
+
+.congrats-trophy {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid var(--success);
+    object-fit: cover;
+    box-shadow: 0 0 30px var(--success-glow);
+}
+
+.congrats-text {
+    font-size: 1.3rem;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: fall 3.5s linear forwards;
+    pointer-events: none;
+    z-index: 2010;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}

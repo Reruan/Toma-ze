@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TOMA ZÉ!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="assets/puran.jpg">
+</head>
+<body>
+
+    <!-- ========== TELA NORMAL DO ZÉ (ULTRA CLEAN) ========== -->
+    <div class="ze-home" id="ze-home">
+        <div class="ze-clock" id="clock">00:00</div>
+        <div class="ze-date" id="date-text"></div>
+        <div class="ze-message" id="ze-message">
+            <span class="emoji">👍</span>
+            Tudo certo, Zé!
+        </div>
+        <div class="ze-next-hint" id="ze-next-hint">
+            Próximo remédio em breve.
+        </div>
+    </div>
+
+    <!-- ========== FOOTER DISCRETO (ÁREA DA FILHA) ========== -->
+    <footer>
+        <button class="btn-config" id="btn-open-config">⚙️ Área da Filha</button>
+    </footer>
+
+    <!-- ========== TELA DE ALARME (FULL SCREEN, UM REMÉDIO) ========== -->
+    <div class="alarm-screen" id="alarm-screen">
+        <div class="alarm-top-banner">🔔 HORA DO REMÉDIO!</div>
+        <div class="alarm-body">
+            <img src="assets/puran.jpg" alt="Remédio" class="alarm-photo" id="alarm-photo">
+            <div class="alarm-med-name" id="alarm-name">PURAN T4</div>
+            <div class="alarm-dosage" id="alarm-dosage">💊 1 Comprimido</div>
+            <p class="alarm-phrase" id="alarm-phrase">"Toma logo, Zé!"</p>
+        </div>
+        <div class="alarm-actions" id="alarm-actions">
+            <button class="btn-mega btn-pressao" id="alarm-btn-pressao" style="display:none;">
+                🌡️ JÁ MEDI A PRESSÃO
+            </button>
+            <button class="btn-mega btn-tomei" id="alarm-btn-tomei">
+                ✅ JÁ TOMEI!
+            </button>
+            <div class="pressure-warning" id="alarm-pressure-warn" style="display:none;">
+                ⚠️ Meça a pressão primeiro!
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PAINEL DA FILHA (BOTTOM SHEET) ========== -->
+    <div class="daughter-overlay" id="daughter-overlay">
+        <div class="daughter-sheet">
+            <div class="sheet-head">
+                <span class="sheet-title">⚙️ Painel da Filha</span>
+                <button class="btn-close" id="btn-close-config">×</button>
+            </div>
+            <div class="sheet-body">
+
+                <!-- Simulador de Tempo -->
+                <div class="admin-section">
+                    <h4 style="color:var(--warning);">⏱️ Simulador de Horário</h4>
+                    <p class="hint">Arraste para simular outro horário e testar os alarmes:</p>
+                    <div class="sim-row">
+                        <input type="range" id="time-slider" min="0" max="1439" value="360">
+                        <span class="sim-badge" id="sim-display">06:00</span>
+                    </div>
+                    <button class="btn-reset" id="btn-real-time">Voltar para Hora Real</button>
+                </div>
+
+                <!-- Testar Alarmes -->
+                <div class="admin-section">
+                    <h4 style="color:#fff;">📢 Testar Alarmes</h4>
+                    <p class="hint">Clique para testar o som e a tela de alarme de cada remédio:</p>
+                    <div id="test-list"></div>
+                </div>
+
+                <!-- Progresso Semanal -->
+                <div class="admin-section">
+                    <h4 style="color:#fff;">🏆 Semana do Zé</h4>
+                    <p class="hint">Duplo clique nos dias para simular semana perfeita:</p>
+                    <div class="week-row" id="week-row">
+                        <div class="week-dot" data-day="1">S</div>
+                        <div class="week-dot" data-day="2">T</div>
+                        <div class="week-dot" data-day="3">Q</div>
+                        <div class="week-dot" data-day="4">Q</div>
+                        <div class="week-dot" data-day="5">S</div>
+                        <div class="week-dot" data-day="6">S</div>
+                        <div class="week-dot" data-day="0">D</div>
+                    </div>
+                </div>
+
+                <!-- Logs de Alertas -->
+                <div class="admin-section">
+                    <h4 style="color:var(--danger);">🔔 Alertas de Atraso</h4>
+                    <div class="log-box" id="log-box"></div>
+                    <button class="btn-whatsapp" id="btn-whatsapp">💬 Enviar Alerta pelo WhatsApp</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TELA DE PARABÉNS ========== -->
+    <div class="congrats-screen" id="congrats-screen">
+        <h2 class="congrats-title">PARABÉNS ZÉ! 🏆🎉</h2>
+        <img src="assets/parabens.jpg" alt="Parabéns!" class="congrats-trophy">
+        <p class="congrats-text">
+            Você tomou todos os remédios direitinho esta semana!<br>
+            Sua filha está muito orgulhosa! ❤️
+        </p>
+        <button class="btn-mega btn-tomei" id="btn-close-congrats" style="font-size:1.5rem; padding:1.2rem;">
+            OBRIGADO! 😊
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
